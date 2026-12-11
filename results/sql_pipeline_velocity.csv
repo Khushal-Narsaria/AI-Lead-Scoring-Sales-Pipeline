@@ -1,0 +1,4 @@
+stage,deals,days_lead_to_opp,days_opp_to_close,avg_amount
+Closed Lost,1077,15.9,64.1,346854.0
+Closed Won,998,16.3,64.9,335626.0
+Open,365,15.9,,346710.0

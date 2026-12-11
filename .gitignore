@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.db
+.DS_Store
+.ipynb_checkpoints/
+pipeline.db

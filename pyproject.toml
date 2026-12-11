@@ -1,0 +1,10 @@
+[project]
+name = "leadscore"
+version = "1.0.0"
+description = "AI lead scoring with SQL funnel, ROI and pipeline-velocity analytics"
+authors = [{ name = "Khushal Narsaria" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

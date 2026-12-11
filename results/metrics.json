@@ -1,0 +1,179 @@
+{
+  "best_model": "logistic",
+  "validation_auc": {
+    "logistic": 0.863,
+    "random_forest": 0.847,
+    "gradient_boosting": 0.849
+  },
+  "train_leads": 6649,
+  "test_leads": 1663,
+  "open_leads": 688,
+  "test_period": [
+    "2026-08-02",
+    "2026-11-11"
+  ],
+  "base_rate_test": 0.2928,
+  "models": {
+    "logistic": {
+      "auc": 0.865,
+      "pr_auc": 0.752,
+      "brier": 0.1294,
+      "precision_top10": 0.898,
+      "lift_top10": 3.07,
+      "gains": [
+        0.162,
+        0.306,
+        0.409,
+        0.522,
+        0.61,
+        0.688,
+        0.743,
+        0.786,
+        0.842,
+        0.873,
+        0.899,
+        0.926,
+        0.953,
+        0.965,
+        0.973,
+        0.99,
+        0.992,
+        0.996,
+        1.0,
+        1.0
+      ]
+    },
+    "random_forest": {
+      "auc": 0.86,
+      "pr_auc": 0.74,
+      "brier": 0.1345,
+      "precision_top10": 0.873,
+      "lift_top10": 2.98,
+      "gains": [
+        0.164,
+        0.298,
+        0.407,
+        0.52,
+        0.61,
+        0.674,
+        0.743,
+        0.795,
+        0.84,
+        0.856,
+        0.885,
+        0.916,
+        0.94,
+        0.969,
+        0.979,
+        0.994,
+        0.996,
+        0.996,
+        0.998,
+        1.0
+      ]
+    },
+    "gradient_boosting": {
+      "auc": 0.855,
+      "pr_auc": 0.73,
+      "brier": 0.1353,
+      "precision_top10": 0.873,
+      "lift_top10": 2.98,
+      "gains": [
+        0.16,
+        0.298,
+        0.409,
+        0.501,
+        0.583,
+        0.663,
+        0.729,
+        0.78,
+        0.825,
+        0.858,
+        0.893,
+        0.922,
+        0.949,
+        0.967,
+        0.979,
+        0.992,
+        0.996,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "points_rule": {
+      "auc": 0.835,
+      "pr_auc": 0.695,
+      "brier": null,
+      "precision_top10": 0.843,
+      "lift_top10": 2.88,
+      "gains": [
+        0.148,
+        0.287,
+        0.396,
+        0.487,
+        0.579,
+        0.651,
+        0.713,
+        0.766,
+        0.803,
+        0.842,
+        0.869,
+        0.897,
+        0.92,
+        0.938,
+        0.959,
+        0.977,
+        0.984,
+        0.99,
+        0.992,
+        1.0
+      ]
+    }
+  },
+  "feature_importance_auc_drop": {
+    "engagement_index": 0.11,
+    "seniority": 0.0232,
+    "days_since_last_visit": 0.0197,
+    "pricing_visits": 0.0159,
+    "demo_requested": 0.0113,
+    "source": 0.0095,
+    "employees_log": 0.0094,
+    "content_downloads": 0.0049,
+    "free_email": 0.0048,
+    "industry": 0.0039,
+    "webinar_attended": 0.0011,
+    "trial_signup": 0.0011,
+    "page_views": 0.001,
+    "emails_opened": 0.0002,
+    "email_clicks": 0.0,
+    "click_rate": 0.0,
+    "region": -0.0006
+  },
+  "band_performance": [
+    {
+      "band": "A",
+      "leads": 283,
+      "actual_conversion": 0.788,
+      "avg_score": 92.4
+    },
+    {
+      "band": "B",
+      "leads": 402,
+      "actual_conversion": 0.4303,
+      "avg_score": 72.7
+    },
+    {
+      "band": "C",
+      "leads": 480,
+      "actual_conversion": 0.1542,
+      "avg_score": 44.9
+    },
+    {
+      "band": "D",
+      "leads": 498,
+      "actual_conversion": 0.0341,
+      "avg_score": 15.6
+    }
+  ]
+}
