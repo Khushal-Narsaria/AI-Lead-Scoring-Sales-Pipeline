@@ -1,4 +1,8 @@
-# AI-Driven Lead Scoring & Sales Pipeline Dashboard
+# Lead scoring and sales pipeline
+
+[**Explore pipeline ↗**](https://khushal-narsaria.github.io/lead-scoring.html) · [Run it](#run-it) · [Results](#results) · [Portfolio](https://khushal-narsaria.github.io/)
+
+Start with the conversion chart, then filter the call list. Both views use the same 9,000 synthetic leads, so you can check whether higher scores translate into more opportunities.
 
 ![tests](https://github.com/Khushal-Narsaria/AI-Lead-Scoring-Sales-Pipeline/actions/workflows/ci.yml/badge.svg)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -6,9 +10,7 @@
 
 Predicts which inbound leads will turn into sales opportunities from how they behave (page views, pricing-page visits, email clicks, webinars, demo and trial requests, recency) and who they are (seniority, company size, industry, source). Three machine-learning models are compared with the points-based rule most marketing teams start with. Scores become A-D bands with follow-up SLAs, and a SQLite warehouse answers the funnel, campaign ROI and pipeline-velocity questions in plain SQL.
 
-**Live dashboard:** https://khushal-narsaria.github.io/AI-Lead-Scoring-Sales-Pipeline/
-
-![Dashboard](docs/img/dashboard.png)
+[![Lead scoring and sales pipeline dashboard](docs/img/dashboard.png)](https://khushal-narsaria.github.io/lead-scoring.html)
 
 ## What's inside
 
