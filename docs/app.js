@@ -1,6 +1,6 @@
 (function () {
   const D = window.DATA;
-  const C = ["#2f6fed", "#12a594", "#f08c00", "#d6336c", "#7048e8", "#495057"];
+  const C = ["#0b8a78", "#12a594", "#f08c00", "#d6336c", "#7048e8", "#495057"];
   const NS = "http://www.w3.org/2000/svg";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmt = (v, f) => {
@@ -80,7 +80,7 @@
     if (s.band) {
       const pts = s.band.upper.map((v, i) => (v === null ? null : [X(i), Y(v)])).filter(Boolean);
       const low = s.band.lower.map((v, i) => (v === null ? null : [X(i), Y(v)])).filter(Boolean).reverse();
-      el("path", { d: "M" + pts.concat(low).map((p) => p.join(",")).join("L") + "Z", fill: "#2f6fed", opacity: 0.12 }, svg);
+      el("path", { d: "M" + pts.concat(low).map((p) => p.join(",")).join("L") + "Z", fill: "#0b8a78", opacity: 0.12 }, svg);
     }
     s.series.forEach((ser, j) => {
       let d = "", pen = false;
@@ -125,7 +125,29 @@
       return `<td${c.num ? ' class="num"' : ""}>${esc(fmt(v, c.format))}</td>`;
     }).join("") + "</tr>").join("");
     wrap.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
-    card.appendChild(wrap);
+    const bar = document.createElement("div");
+    bar.className = "search";
+    const input = document.createElement("input");
+    input.type = "search";
+    input.placeholder = "Filter rows…";
+    input.setAttribute("aria-label","Filter "+s.title);
+    const count = document.createElement("output");
+    count.setAttribute("aria-live","polite");
+    const rows = Array.from(wrap.querySelectorAll("tbody tr"));
+    function filter() {
+      const query = input.value.trim().toLocaleLowerCase();
+      let found = 0;
+      rows.forEach(row => {
+        const match = Array.from(row.cells).some(cell => cell.textContent.toLocaleLowerCase().includes(query));
+        row.hidden = !match;
+        if (match) found++;
+      });
+      count.textContent = found + " of " + rows.length + " rows";
+    }
+    input.addEventListener("input",filter);
+    filter();
+    bar.append(input,count);
+    card.append(bar,wrap);
   }
 
   function cards(card, s) {
@@ -135,8 +157,8 @@
   }
 
   const R = { bar, hbar, line, scatter, table, cards };
-  document.title = D.title;
-  document.getElementById("top").innerHTML = `<h1>${esc(D.title)}</h1><p>${esc(D.subtitle || "")}</p>`;
+  document.title = "Lead scoring and pipeline";
+  document.getElementById("top").innerHTML = "<div class=\"mast\"><b>Sales operations</b><a href=\"#grid\">Explore reports ↓</a></div><h1>Lead scoring and pipeline</h1><p>Review open leads, compare model performance and follow revenue by source. Synthetic CRM data in INR.</p><nav aria-label=\"Report sections\"><a href=\"#gains\">Model quality</a><a href=\"#bands\">Conversion</a><a href=\"#roi\">Campaign ROI</a><a href=\"#hot\">Call list</a></nav>";
   document.getElementById("kpis").innerHTML = (D.kpis || []).map((k) => `<div class="kpi"><div class="l">${esc(k.label)}</div><div class="v">${esc(k.value)}</div><div class="n">${esc(k.note || "")}</div></div>`).join("");
   const grid = document.getElementById("grid");
   D.sections.forEach((s, i) => {
@@ -146,6 +168,16 @@
     card.innerHTML = `<h2>${esc(s.title)}</h2>${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ""}`;
     grid.appendChild(card);
     R[s.type](card, s);
+    const plot = card.querySelector("svg");
+    if (plot) {
+      const frame = document.createElement("div");
+      frame.className = "plot";
+      frame.tabIndex = 0;
+      plot.setAttribute("role","img");
+      plot.setAttribute("aria-label",s.title);
+      plot.before(frame);
+      frame.appendChild(plot);
+    }
   });
   document.getElementById("foot").textContent = D.footer || "";
 })();
